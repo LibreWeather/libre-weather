@@ -1,3 +1,10 @@
+## [1.10.8](https://github.com/LibreWeather/libre-weather/compare/v1.10.7...v1.10.8) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#79](https://github.com/LibreWeather/libre-weather/issues/79)) ([4217b13](https://github.com/LibreWeather/libre-weather/commit/4217b13f60e4c473f07a10fb3cda24b2f0c8a897))
+
 ## [1.10.7](https://github.com/LibreWeather/libre-weather/compare/v1.10.6...v1.10.7) (2026-12-06)
 
 
