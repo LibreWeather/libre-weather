@@ -123,20 +123,15 @@ describe('Weather view', () => {
 
   it('shows an error with a retry when the weather request fails', () => {
     visitStubbed({ weather: { statusCode: 500, body: 'boom' } });
-    cy.get('.weatherError').should('have.length', 3);
-    cy.contains('.weatherError', 'current conditions').should('be.visible');
-    cy.contains('.weatherError', 'hourly forecast').should('be.visible');
-    cy.contains('.weatherError', 'daily forecast').should('be.visible');
+    cy.get('.weatherError').should('have.length', 1);
+    cy.contains('.weatherError', 'the forecast').should('be.visible');
     cy.get('.weatherSkeleton').should('not.exist');
     cy.get('.app-navbar').should('be.visible');
 
     cy.intercept('GET', '**/weather/**', (req) => {
       req.reply(buildWeather(fixedNow(), 'IMPERIAL'));
     }).as('weatherRetry');
-    // Each retry re-renders that slice, so a multi-click loses the buttons it has not reached yet.
-    ['current conditions', 'hourly forecast', 'daily forecast'].forEach((label) => {
-      cy.contains('.weatherError', label).find('button').click();
-    });
+    cy.contains('.weatherError button', 'Try again').click();
     cy.wait(['@weatherRetry', '@weatherRetry', '@weatherRetry']);
     cy.get('.weatherError').should('not.exist');
     cy.get('.currentTemp').should('contain.text', '69');
