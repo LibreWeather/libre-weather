@@ -1,3 +1,10 @@
+## [1.10.7](https://github.com/LibreWeather/libre-weather/compare/v1.10.6...v1.10.7) (2026-12-06)
+
+
+### Bug Fixes
+
+* expect one outage alert in cypress ([4e662cb](https://github.com/LibreWeather/libre-weather/commit/4e662cbe02bc0a3ec211dbb577b8a97ef4f2d12c))
+
 ## [1.10.6](https://github.com/LibreWeather/libre-weather/compare/v1.10.5...v1.10.6) (2026-11-18)
 
 
